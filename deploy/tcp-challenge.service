@@ -1,0 +1,31 @@
+# ~/.config/systemd/user/tcp-challenge.service
+# Servizio systemd *utente*: gira con il proprio account e non richiede sudo.
+# Installazione completa: vedi "Deploy sul server" nel README.
+#   mkdir -p ~/.config/systemd/user && cp deploy/tcp-challenge.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now tcp-challenge
+#   loginctl enable-linger      # continua a girare dopo il logout e riparte dopo un riavvio
+
+[Unit]
+Description=TCP Challenge 2026 (torneo svizzero)
+
+[Service]
+Type=simple
+WorkingDirectory=%h/tcp-challenge
+# Valori predefiniti: si possono sovrascrivere nel file .env qui sotto.
+# Senza privilegi di root si possono usare solo porte >= 1024.
+Environment=TCP_HOST=0.0.0.0
+Environment=TCP_PORT=8000
+# Variabili: TCP_ADMIN_PASSWORD, TCP_SECRET_KEY, TCP_DB_PATH, TCP_BACKUP_DIR, TCP_NUM_ROUNDS, TCP_ROOT_PATH
+EnvironmentFile=%h/tcp-challenge/tcp-challenge.env
+# Database e backup contengono le matricole: su un server condiviso restano leggibili solo dal proprietario.
+UMask=0077
+# Un solo worker: SQLite in WAL regge senza problemi il carico di 64 studenti.
+ExecStart=%h/tcp-challenge/.venv/bin/uvicorn app.main:create_app --factory \
+          --host ${TCP_HOST} --port ${TCP_PORT} --workers 1 \
+          --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

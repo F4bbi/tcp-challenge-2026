@@ -1,0 +1,12 @@
+<div class="table-badge">
+  <span class="label">Round {{ numero }}<br>Tavolo</span>
+  <span class="value">{{ match.tavolo }}</span>
+</div>
+<div class="card vs">
+  <p class="dim" style="margin:0">Il tuo avversario</p>
+  <div class="who">{{ avv_nome }}</div>
+</div>
+<div class="roles">
+  <div class="role"><span class="k">Andata</span><span class="v {{ ruolo_andata|lower }}">{{ ruolo_andata }}</span></div>
+  <div class="role"><span class="k">Ritorno</span><span class="v {{ ruolo_ritorno|lower }}">{{ ruolo_ritorno }}</span></div>
+</div>

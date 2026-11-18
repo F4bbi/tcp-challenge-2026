@@ -1,0 +1,29 @@
+{% extends "student/_layout.html" %}
+{% block title %}Conferma risultato · Tavolo {{ match.tavolo }}{% endblock %}
+{% block topright %}<span class="dim mono" style="font-size:.8rem">Tavolo {{ match.tavolo }}</span>{% endblock %}
+{% block content %}
+<section class="screen">
+  <div class="steps" aria-hidden="true"><span class="on">1 andata</span><span class="on">2 ritorno</span><span class="on">3 invio</span></div>
+  <p class="term">riepilogo · tavolo {{ match.tavolo }} vs {{ avv_nome }}</p>
+  <h1 class="screen-title">Confermi?</h1>
+  <p class="warn mono" style="font-size:.85rem;margin:0">Dopo l'invio non potrai più modificarlo.</p>
+  <div class="card">
+    <dl class="summary">
+      <dt>Andata <span class="mute">({{ ruolo_andata|lower }})</span></dt><dd>{{ etichette[andata] }}</dd>
+      <dt>Ritorno <span class="mute">({{ ruolo_ritorno|lower }})</span></dt><dd>{{ etichette[ritorno] }}</dd>
+    </dl>
+    <div class="score-big" style="margin-top:12px">{{ score_nuovo }}<span class="dim" style="font-size:1rem;font-weight:400"> per te</span></div>
+  </div>
+  <form method="post" action="{{ base }}/partita/invia" class="stack" data-syn>
+    <input type="hidden" name="m" value="{{ player.matricola }}">
+    <input type="hidden" name="match_id" value="{{ match.id }}">
+    <input type="hidden" name="andata" value="{{ andata }}">
+    <input type="hidden" name="ritorno" value="{{ ritorno }}">
+    <button type="submit" class="btn btn-primary btn-block">Invia risultato</button>
+  </form>
+  <div class="footer-links">
+    <a href="{{ base }}/partita/ritorno?m={{ player.matricola|urlencode }}&amp;andata={{ andata }}">← Ritorno</a>
+    <a href="{{ base }}/partita?m={{ player.matricola|urlencode }}">Annulla</a>
+  </div>
+</section>
+{% endblock %}

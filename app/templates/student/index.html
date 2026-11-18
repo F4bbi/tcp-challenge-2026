@@ -1,0 +1,21 @@
+{% extends "student/_layout.html" %}
+{% block title %}Inserisci la matricola · {{ nome_torneo }}{% endblock %}
+{% block content %}
+<section class="screen">
+  <p class="term">connect --matricola</p>
+  <h1 class="screen-title">Qual è la tua matricola?</h1>
+  {% if errore %}<div class="alert alert-err" role="alert">{{ errore }}</div>{% endif %}
+  <form method="post" action="{{ base }}/identifica" class="stack" data-syn autocomplete="off">
+    <label for="matricola">Matricola</label>
+    <input id="matricola" name="matricola" type="text" class="big-input"
+           inputmode="numeric" pattern="[0-9 ]*" autocomplete="off" autocorrect="off" spellcheck="false"
+           maxlength="32" required value="{{ matricola }}" data-matricola-input {% if nuovo %}data-forget{% endif %}
+           {% if not matricola %}autofocus{% endif %}>
+    <p class="dim" data-saved-hint hidden>Matricola ricordata su questo dispositivo.</p>
+    <button type="submit" class="btn btn-primary btn-block">Avanti</button>
+  </form>
+  <div class="footer-links">
+    <a href="{{ base }}/">Tabellone →</a>
+  </div>
+</section>
+{% endblock %}

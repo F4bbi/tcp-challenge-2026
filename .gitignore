@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+backups/
+*.db
+*.db-wal
+*.db-shm
+.env
+deploy/giocatori.csv
+torneo.env

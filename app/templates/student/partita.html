@@ -1,0 +1,108 @@
+{% extends "student/_layout.html" %}
+{% block title %}{% if match and match.tavolo %}Tavolo {{ match.tavolo }}{% else %}La tua partita{% endif %} · {{ nome_torneo }}{% endblock %}
+{% block topright %}<span class="dim mono" style="font-size:.8rem">{{ mio_nome }}</span>{% endblock %}
+{% block content %}
+<section class="screen">
+  {% if errore %}<div class="alert alert-err" role="alert">{{ errore }}</div>{% endif %}
+
+  {% if stato == "checkin" and player.presente %}
+    <p class="status status-ok">ESTABLISHED · presenza confermata</p>
+    <h1 class="screen-title">Ci sei!</h1>
+    <div class="card"><p style="margin:0">La tua presenza è confermata. Il torneo non è ancora iniziato:
+      resta in aula. Quando parte il round 1 trovi tavolo e avversario sul tabellone, oppure qui
+      ricaricando la pagina.</p></div>
+    <p class="dim mono" style="font-size:.85rem;margin:0">Presenti finora: {{ presenti }} su {{ iscritti }}</p>
+
+  {% elif stato == "checkin" %}
+    <p class="status status-warn">SYN_SENT · presenza da confermare</p>
+    <h1 class="screen-title">Conferma la tua presenza</h1>
+    <p class="dim" style="margin:0">Il torneo non è ancora iniziato. Chi non conferma la presenza prima
+      del round 1 non partecipa.</p>
+    <form method="post" action="{{ base }}/presenza" class="stack" data-syn>
+      <input type="hidden" name="m" value="{{ player.matricola }}">
+      <button type="submit" class="btn btn-primary btn-block" data-remember="{{ player.matricola }}">Confermo la presenza</button>
+    </form>
+
+  {% elif stato == "escluso" %}
+    <p class="status status-err">CLOSED</p>
+    <h1 class="screen-title">Non partecipi al torneo</h1>
+    <p class="dim">Non risultava la tua presenza quando è iniziato il torneo, quindi non sei negli
+      abbinamenti. Se è un errore, parla con gli organizzatori.</p>
+
+  {% elif stato == "listen" %}
+    <p class="status status-warn">LISTEN</p>
+    <h1 class="screen-title">Nessun round aperto</h1>
+    <p class="dim">{% if ultimo %}Il round {{ ultimo }} è chiuso. {% endif %}Attendi che gli organizzatori generino il prossimo round, poi ricarica la pagina.</p>
+    <a class="btn btn-primary btn-block" href="{{ base }}/partita?m={{ player.matricola|urlencode }}">Ricarica</a>
+
+  {% elif stato == "fin" %}
+    <p class="status status-idle">FIN</p>
+    <h1 class="screen-title">Torneo concluso</h1>
+    <p class="dim">Grazie per aver giocato! Classifica finale sul tabellone.</p>
+
+  {% elif stato == "ritirato" %}
+    <p class="status status-err">CLOSED</p>
+    <h1 class="screen-title">Risulti ritirato</h1>
+    <p class="dim">{% if numero %}Non sei negli abbinamenti del round {{ numero }}.{% else %}Gli organizzatori ti hanno segnato come ritirato.{% endif %} Se è un errore, parla con gli organizzatori.</p>
+
+  {% elif stato == "assente" %}
+    <p class="status status-warn">LISTEN</p>
+    <h1 class="screen-title">Non sei in questo round</h1>
+    <p class="dim">Non sei negli abbinamenti del round {{ numero }}: parla con gli organizzatori.</p>
+
+  {% elif stato == "bye" %}
+    <p class="status status-ok">BYE · turno di riposo</p>
+    <h1 class="screen-title">Round {{ numero }}: questo turno riposi</h1>
+    <div class="card">
+      <p style="margin:0 0 8px">Siete in numero dispari, quindi a ogni round una persona resta senza
+        avversario: questa volta tocca a te. Si chiama <b>bye</b> e non è una penalità.</p>
+      <ul style="margin:0;padding-left:1.2em">
+        <li>Ricevi comunque <b>2 punti</b>, come se avessi vinto la sfida 2 a 0.</li>
+        <li>Non devi inserire nessun risultato.</li>
+        <li>Capita al massimo una volta per torneo.</li>
+      </ul>
+    </div>
+    {% if numero < num_rounds %}
+      <div class="alert alert-warn" role="note"><b>Non andare via!</b> Il torneo continua, al prossimo
+        round avrai un avversario.</div>
+    {% else %}
+      <div class="alert alert-ok" role="note">È l'ultimo round: per te le sfide sono finite.
+        Resta per la classifica finale!</div>
+    {% endif %}
+
+  {% elif stato == "partita" %}
+    {% if match.has_result %}
+      <p class="status status-ok">ESTABLISHED</p>
+    {% else %}
+      <p class="status status-warn">SYN_SENT · in attesa del risultato</p>
+    {% endif %}
+
+    {% if appena_inviato %}<div class="alert alert-ok" role="status">ACK — risultato registrato.</div>{% endif %}
+
+    {% include "student/_match_head.html" %}
+
+    {% if match.has_result %}
+      <div class="card">
+        <p class="dim" style="margin:0 0 4px">{{ registrato_da }} già registrato:</p>
+        <div class="score-big">{{ punteggio }}<span class="dim" style="font-size:1rem;font-weight:400"> per te</span></div>
+        <dl class="summary" style="margin-top:12px">
+          <dt>Andata</dt><dd>{{ etichette[mio_andata] }}</dd>
+          <dt>Ritorno</dt><dd>{{ etichette[mio_ritorno] }}</dd>
+        </dl>
+        <p class="dim" style="margin:12px 0 0;font-size:.85rem">Se non è corretto, avvisa gli organizzatori.</p>
+      </div>
+    {% else %}
+      <a class="btn btn-primary btn-block" href="{{ base }}/partita/andata?m={{ player.matricola|urlencode }}">Inserisci il risultato</a>
+    {% endif %}
+  {% endif %}
+
+  {% if classifica and classifica.sfide + classifica.bye > 0 %}
+    <p class="dim mono" style="font-size:.85rem;margin:0">Classifica live: {{ classifica.posizione }}° · {{ classifica.punti|pt }} pt</p>
+  {% endif %}
+
+  <div class="footer-links">
+    <a href="{{ base }}/inserisci?nuovo=1" data-forget-click>Non sei tu?</a>
+    <a href="{{ base }}/">Tabellone →</a>
+  </div>
+</section>
+{% endblock %}

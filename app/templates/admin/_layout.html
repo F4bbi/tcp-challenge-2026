@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body_class %}admin{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a class="brand" href="{{ base }}/admin"><span class="prompt">root@</span>tcp-challenge<span class="cursor" aria-hidden="true"></span></a>
+  <nav>
+    {% set sez = "giocatori" if "/admin/giocatori" in request.url.path else "dash" %}
+    <a href="{{ base }}/admin" class="{{ 'on' if sez == 'dash' }}">Round</a>
+    <a href="{{ base }}/admin/giocatori" class="{{ 'on' if sez == 'giocatori' }}">Giocatori</a>
+    <a href="{{ base }}/admin/export/risultati.csv">risultati.csv</a>
+    <a href="{{ base }}/admin/export/classifica.csv">classifica.csv</a>
+    <a href="{{ base }}/admin/export/bonus.csv" title="1 = ha partecipato a tutta la competizione">bonus.csv</a>
+    <a href="{{ base }}/" target="_blank" rel="noopener">Tabellone ↗</a>
+    <form method="post" action="{{ base }}/admin/logout" class="inline"><button class="btn btn-ghost btn-sm" type="submit">Esci</button></form>
+  </nav>
+</header>
+<main class="wrap">
+  {% if msg %}<div class="alert alert-{{ msg[0] }}" role="status">{{ msg[1] }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/app.js?v={{ v("app.js") }}" defer></script>{% endblock %}

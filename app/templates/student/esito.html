@@ -1,0 +1,25 @@
+{% extends "student/_layout.html" %}
+{% block title %}{{ fase|capitalize }} · Tavolo {{ match.tavolo }}{% endblock %}
+{% block topright %}<span class="dim mono" style="font-size:.8rem">Tavolo {{ match.tavolo }}</span>{% endblock %}
+{% block content %}
+<section class="screen">
+  <div class="steps" aria-hidden="true"><span class="on">1 andata</span><span class="{% if fase == 'ritorno' %}on{% endif %}">2 ritorno</span><span>3 invio</span></div>
+  {% set ruolo = ruolo_andata if fase == "andata" else ruolo_ritorno %}
+  <p class="term">{{ fase }} · tu {{ ruolo|lower }} vs {{ avv_nome }}</p>
+  <h1 class="screen-title">Com'è andata da {{ ruolo }}?</h1>
+  <form method="get" action="{{ base }}/partita/{{ 'ritorno' if fase == 'andata' else 'riepilogo' }}" data-syn>
+    <input type="hidden" name="m" value="{{ player.matricola }}">
+    {% if andata %}<input type="hidden" name="andata" value="{{ andata }}">{% endif %}
+    <div class="choices" role="group" aria-label="Esito {{ fase }}">
+      {% for k in ["vinto", "pari", "perso"] %}
+      <button type="submit" class="choice" name="{{ fase }}" value="{{ k }}" data-esito="{{ k }}">
+        {{ etichette[k] }}<span class="hint">{{ {"vinto": "+1", "pari": "+0,5", "perso": "+0"}[k] }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </form>
+  <div class="footer-links">
+    {% if fase == "ritorno" %}<a href="{{ base }}/partita/andata?m={{ player.matricola|urlencode }}">← Andata</a>{% else %}<a href="{{ base }}/partita?m={{ player.matricola|urlencode }}">← Annulla</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

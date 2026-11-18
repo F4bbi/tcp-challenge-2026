@@ -1,0 +1,82 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Giocatori · Admin{% endblock %}
+{% block content %}
+<div class="grid-2">
+<section class="panel">
+  <h2>Giocatori
+    <span class="mute num" style="font-size:.85rem">{{ players|length }} iscritti ·
+      {% if torneo_iniziato %}{{ players|rejectattr("escluso")|rejectattr("ritirato")|list|length }} in gioco{% else %}{{ presenti }}/{{ iscritti }} presenti{% endif %}</span>
+    {% if not torneo_iniziato and players and presenti < iscritti %}
+    <form method="post" action="{{ base }}/admin/giocatori/presenti-tutti" class="inline">
+      <button class="btn btn-sm" type="submit" data-confirm="Segnare presenti tutti i giocatori non ritirati?">Segna tutti presenti</button>
+    </form>
+    {% endif %}
+  </h2>
+  {% if not torneo_iniziato %}<p class="dim" style="font-size:.85rem">Check-in: al round 1 giocano solo i presenti.
+    Gli studenti confermano dal tabellone; qui puoi segnare la presenza a mano.</p>{% endif %}
+  <div class="table-scroll">
+  <table class="dense">
+    <thead><tr><th>Matricola</th><th>Cognome</th><th>Nome</th><th>{{ "Stato" if torneo_iniziato else "Presenza" }}</th><th></th></tr></thead>
+    <tbody>
+    {% for p in players %}
+      <tr class="{{ 'ritirato' if p.ritirato or p.escluso }}">
+        <td class="num">{{ p.matricola }}</td><td>{{ p.cognome }}</td><td>{{ p.nome }}</td>
+        <td>
+          {% if p.escluso %}<span class="mute">escluso (non presente)</span>
+          {% elif p.ritirato %}<span class="mute">ritirato</span>
+          {% elif torneo_iniziato %}<span class="ok">in gioco</span>
+          {% elif p.presente %}<span class="ok">✓ presente</span>
+          {% else %}<span class="warn">da confermare</span>{% endif %}
+        </td>
+        <td class="r">
+          {% if not torneo_iniziato and not p.ritirato %}
+          <form method="post" action="{{ base }}/admin/giocatori/{{ p.id }}/presenza" class="inline">
+            <input type="hidden" name="presente" value="{{ 0 if p.presente else 1 }}">
+            <button class="btn btn-sm" type="submit">{{ "Segna assente" if p.presente else "Segna presente" }}</button>
+          </form>
+          {% endif %}
+          {% if not p.escluso %}
+          <form method="post" action="{{ base }}/admin/giocatori/{{ p.id }}/ritiro" class="inline">
+            {% if p.ritirato %}
+              <input type="hidden" name="ritirato" value="0"><button class="btn btn-sm" type="submit">Riattiva</button>
+            {% else %}
+              <input type="hidden" name="ritirato" value="1"><button class="btn btn-sm btn-danger" type="submit"
+                data-confirm="Ritirare {{ p.nome_completo }}? Non verrà più abbinato dai prossimi round.">Ritira</button>
+            {% endif %}
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="mute">Nessun giocatore: importa un CSV.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<div>
+  <section class="panel">
+    <h2>Importa da CSV</h2>
+    <p class="dim" style="font-size:.85rem">Colonne: <code>matricola, nome, cognome</code>. Separatore <code>,</code> o <code>;</code>, intestazione facoltativa. Le matricole già presenti vengono saltate; se una riga ha errori non si importa nulla.</p>
+    {% if report and report.errori %}
+      <div class="alert alert-err"><b>Righe con errori:</b><br>{% for riga, err in report.errori %}riga {{ riga }}: {{ err }}<br>{% endfor %}</div>
+    {% endif %}
+    {% if report and report.gia_presenti %}
+      <div class="alert alert-warn">Già presenti (saltate): {{ report.gia_presenti|join(", ") }}</div>
+    {% endif %}
+    {% if torneo_iniziato %}
+    <div class="alert alert-warn">Torneo iniziato: non si possono più aggiungere giocatori. Chi arriva
+      dopo il round 1 non partecipa. L'import torna disponibile dopo un reset (Admin → Round).</div>
+    {% else %}
+    <form method="post" action="{{ base }}/admin/giocatori/import" enctype="multipart/form-data" class="stack">
+      <div><label for="f-file">File CSV</label><input id="f-file" name="file" type="file" accept=".csv,text/csv,text/plain"></div>
+      <div><label for="f-txt">…oppure incolla qui</label><textarea id="f-txt" name="testo" placeholder="matricola;nome;cognome&#10;123456;Mario;Rossi"></textarea></div>
+      <button class="btn btn-primary" type="submit">Importa</button>
+    </form>
+    <p class="mute" style="margin-top:8px;font-size:.8rem">Si può importare solo prima di generare il round 1.</p>
+    {% endif %}
+  </section>
+</div>
+</div>
+{% endblock %}

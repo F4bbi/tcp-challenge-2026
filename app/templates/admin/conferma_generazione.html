@@ -1,0 +1,26 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Genera round 1 · {{ nome_torneo }}{% endblock %}
+{% block content %}
+<section class="panel" style="max-width:640px">
+  <h2>Generare il round 1?</h2>
+  <div class="alert alert-warn">
+    Hanno confermato la presenza <b>{{ presenti }}</b> giocatori su {{ iscritti }}.
+    {% if assenti == 1 %}<b>1</b> giocatore non ha confermato: verrà escluso{% else %}<b>{{ assenti }}</b> giocatori
+    non hanno confermato: verranno esclusi{% endif %} dal torneo (niente abbinamenti, niente classifica) e
+    non potranno più rientrare.
+  </div>
+  <div class="actions">
+    {% if presenti >= 2 %}
+    <form method="post" action="{{ base }}/admin/round/genera" class="inline" data-syn>
+      <input type="hidden" name="numero" value="1">
+      <input type="hidden" name="conferma" value="1">
+      <button class="btn btn-warn" type="submit">Genera il round 1 con i {{ presenti }} presenti</button>
+    </form>
+    {% else %}
+    <p class="err">Servono almeno 2 presenti per iniziare.</p>
+    {% endif %}
+    <a class="btn btn-ghost" href="{{ base }}/admin/giocatori">Vedi chi manca</a>
+    <a class="btn btn-ghost" href="{{ base }}/admin">Torna indietro</a>
+  </div>
+</section>
+{% endblock %}

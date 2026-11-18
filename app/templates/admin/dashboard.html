@@ -1,0 +1,115 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Admin · {{ nome_torneo }}{% endblock %}
+{% block content %}
+<div class="grid-2">
+<div>
+  <section class="panel">
+    <h2>
+      {% if numero %}Round {{ numero }} <span class="status status-warn">aperto</span>
+      {% elif last >= num_rounds %}Torneo concluso <span class="status status-idle">FIN</span>
+      {% elif last %}Round {{ last }} <span class="status status-idle">chiuso</span>
+      {% else %}Nessun round <span class="status status-idle">LISTEN</span>{% endif %}
+      <span class="actions">
+        {% if numero %}
+          <form method="post" action="{{ base }}/admin/round/chiudi" class="inline" data-syn>
+            <input type="hidden" name="numero" value="{{ numero }}">
+            <button class="btn {{ 'btn-warn' if mancanti else 'btn-primary' }}" type="submit">
+              {% if numero < num_rounds %}Chiudi round {{ numero }} e genera il {{ numero + 1 }}{% else %}Chiudi l'ultimo round{% endif %}
+            </button>
+          </form>
+        {% elif podio.prossima %}
+          {% set ord = {3: "terz", 2: "second", 1: "prim"}[podio.prossima] %}
+          {% set n = podio.conteggio[podio.prossima] %}
+          <form method="post" action="{{ base }}/admin/podio" class="inline" data-syn>
+            <input type="hidden" name="passo" value="{{ podio.svelati }}">
+            <button class="btn btn-primary" type="submit">Mostra {{ ord }}{{ 'i' if n > 1 else 'o' }} classificat{{ 'i' if n > 1 else 'o' }}{% if n > 1 %} ({{ n }} a pari merito){% endif %}</button>
+          </form>
+        {% elif last < num_rounds %}
+          <form method="post" action="{{ base }}/admin/round/genera" class="inline" data-syn>
+            <input type="hidden" name="numero" value="{{ last + 1 }}">
+            <button class="btn btn-primary" type="submit" {{ 'disabled' if (presenti if checkin else n_attivi) < 2 }}>Genera round {{ last + 1 }}</button>
+          </form>
+        {% endif %}
+      </span>
+    </h2>
+    {% if podio.attivo and podio.nascoste %}
+      <p class="dim" style="font-size:.85rem;margin:0 0 12px">Sul tabellone e sulle pagine degli studenti
+        i nomi {{ "delle prime tre posizioni" if not podio.svelati else "del podio ancora da svelare" }} sono
+        nascosti{% if not podio.concluso %}: li sveli uno alla volta dopo aver chiuso l'ultimo round{% endif %}.</p>
+    {% endif %}
+    <div class="stats">
+      <div title="{% if rounds_forzati %}Impostato con TCP_NUM_ROUNDS{% elif rounds_fissati %}Fissato alla generazione del round 1: ⌈log₂ giocatori⌉{% else %}Stima: ⌈log₂ {{ n_attivi }}⌉; si fissa quando generi il round 1{% endif %}">
+        <span class="k">round{% if not rounds_fissati and not rounds_forzati %} (stima){% endif %}</span><span class="v num">{{ mostrato or 0 }}/{{ num_rounds }}</span></div>
+      {% if checkin %}
+      <div><span class="k">presenti</span><span class="v num {{ 'ok' if presenti == n_attivi else 'warn' }}">{{ presenti }}<span class="mute" style="font-size:.8rem">/{{ n_attivi }}</span></span></div>
+      {% else %}
+      <div><span class="k">giocatori attivi</span><span class="v num">{{ n_attivi }}<span class="mute" style="font-size:.8rem">/{{ n_giocatori }}</span></span></div>
+      {% endif %}
+      {% if mostrato %}
+      <div><span class="k">senza risultato</span><span class="v num {{ 'warn' if mancanti else 'ok' }}">{{ mancanti }}</span></div>
+      {% endif %}
+    </div>
+    {% if mostrato %}
+      {% set torna = "round" %}
+      {% include "admin/_matches_table.html" %}
+      <p class="mute" style="margin-top:8px;font-size:.8rem">Giallo: senza risultato (alla chiusura vale 0–0). Lo studente non può modificare un risultato già inviato: le correzioni si fanno da qui.</p>
+    {% elif n_attivi < 2 %}
+      <p class="dim">Importa i giocatori dalla pagina <a href="{{ base }}/admin/giocatori">Giocatori</a> per iniziare.</p>
+    {% elif checkin %}
+      <p class="dim" style="font-size:.85rem">Check-in aperto: gli studenti confermano la presenza dal tabellone
+        ("Conferma presenza"). Al round 1 giocano <b>solo i presenti</b>; gli altri escono dal torneo.
+        Puoi segnare la presenza a mano dalla pagina <a href="{{ base }}/admin/giocatori">Giocatori</a>.</p>
+    {% endif %}
+  </section>
+
+  {% if rounds %}
+  <section class="panel">
+    <h2>Tutti i round</h2>
+    <div class="actions">
+      {% for r in rounds %}<a class="btn btn-sm {{ 'btn-warn' if r.stato == 'aperto' }}" href="{{ base }}/admin/round/{{ r.numero }}">R{{ r.numero }} · {{ r.stato }}</a>{% endfor %}
+      <form method="post" action="{{ base }}/admin/backup" class="inline"><button class="btn btn-sm btn-ghost" type="submit">Backup ora</button></form>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="panel panel-danger">
+    <h2>Reset</h2>
+    <p class="dim" style="font-size:.85rem">Prima di cancellare viene sempre salvato un backup completo in
+      <code>backups/</code> (<code>torneo-prima-del-reset-….db</code>), da cui si può ripristinare.</p>
+    <form method="post" action="{{ base }}/admin/reset" class="stack" data-syn>
+      <label class="radio"><input type="radio" name="modo" value="torneo" checked>
+        <span><b>Azzera torneo</b> — cancella round, abbinamenti e risultati; tiene i giocatori (tutti di nuovo attivi)</span></label>
+      <label class="radio"><input type="radio" name="modo" value="tutto">
+        <span><b>Cancella tutto</b> — anche i giocatori: si riparte da zero con un nuovo import</span></label>
+      <div class="form-row" style="margin:0">
+        <div><label for="f-reset">Scrivi RESET per confermare</label>
+          <input id="f-reset" name="conferma" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required></div>
+        <div><button class="btn btn-danger" type="submit">Esegui reset</button></div>
+      </div>
+    </form>
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Classifica <a class="btn btn-sm btn-ghost" href="{{ base }}/admin/export/classifica.csv">CSV</a></h2>
+  <div class="table-scroll">
+  <table class="dense">
+    <thead><tr><th class="r">#</th><th>Giocatore</th><th class="r">Pt</th><th class="r" title="Buchholz">Bu</th><th class="r" title="Scontro diretto">SD</th><th class="r" title="Gare vinte">GV</th><th class="r" title="Sfide giocate + bye">S</th></tr></thead>
+    <tbody>
+    {% for r in classifica %}
+      <tr class="{{ 'ritirato' if r.ritirato }}">
+        <td class="r num">{{ r.posizione }}</td>
+        <td>{{ labels[r.player_id] }}{% if r.ritirato %} <span class="tag mute">ritirato</span>{% endif %}</td>
+        <td class="r num"><b>{{ r.punti|pt }}</b></td>
+        <td class="r num">{{ r.buchholz|pt }}</td>
+        <td class="r num">{% if r.scontro_diretto is not none %}{{ r.scontro_diretto|pt }}{% else %}<span class="mute">–</span>{% endif %}</td>
+        <td class="r num">{{ r.gare_vinte }}</td>
+        <td class="r num">{{ r.sfide }}{% if r.bye %}<span class="mute">+b</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+</div>
+{% endblock %}

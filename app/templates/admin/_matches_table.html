@@ -1,0 +1,35 @@
+{# Tabella dei tavoli con modifica rapida. Richiede: matches, labels, torna #}
+<div class="table-scroll">
+<table class="dense">
+  <thead><tr><th class="r">Tav</th><th>A · server andata</th><th>B · client andata</th><th>Andata</th><th>Ritorno</th><th class="r">Punti</th><th>Da</th><th></th></tr></thead>
+  <tbody>
+  {% for m in matches %}
+    {% if m.is_bye %}
+    <tr><td class="r mute">BYE</td><td>{{ labels[m.a.id] }}</td><td class="mute">—</td><td colspan="2" class="mute">2 punti</td><td class="r num">2</td><td></td><td></td></tr>
+    {% else %}
+    <tr class="{% if not m.has_result %}missing{% endif %}">
+      <td class="r num"><b>{{ m.tavolo }}</b></td>
+      <td title="{{ m.a.nome_completo }} · {{ m.a.matricola }}">{{ labels[m.a.id] }}</td>
+      <td title="{{ m.b.nome_completo }} · {{ m.b.matricola }}">{{ labels[m.b.id] }}</td>
+      <td colspan="2">
+        <form method="post" action="{{ base }}/admin/sfida/{{ m.id }}" class="actions">
+          {% for fase, val in [("andata", m.andata), ("ritorno", m.ritorno)] %}
+          <select name="{{ fase }}" aria-label="{{ fase }} tavolo {{ m.tavolo }}" required>
+            {% if not val %}<option value="">—</option>{% endif %}
+            <option value="A" {{ 'selected' if val == 'A' }}>vince A</option>
+            <option value="P" {{ 'selected' if val == 'P' }}>pari</option>
+            <option value="B" {{ 'selected' if val == 'B' }}>vince B</option>
+          </select>
+          {% endfor %}
+          <button class="btn btn-sm" type="submit" name="azione" value="salva">Salva</button>
+        </form>
+      </td>
+      <td class="r num">{% if m.has_result %}<b>{{ m.punteggio }}</b>{% else %}<span class="warn">—</span>{% endif %}</td>
+      <td class="mute">{% if m.inserito_da %}{{ m.inserito_da }}{% endif %}</td>
+      <td><a href="{{ base }}/admin/sfida/{{ m.id }}">storico</a></td>
+    </tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+</div>

@@ -1,0 +1,16 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Round {{ numero }} · Admin{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Round {{ numero }} {% if stato %}<span class="status {{ 'status-warn' if stato == 'aperto' else 'status-idle' }}">{{ stato }}</span>{% endif %}
+    <span class="actions">{% for r in rounds %}<a class="btn btn-sm {{ 'btn-primary' if r.numero == numero }}" href="{{ base }}/admin/round/{{ r.numero }}">R{{ r.numero }}</a>{% endfor %}</span>
+  </h2>
+  {% if not stato %}
+    <p class="dim">Round inesistente.</p>
+  {% else %}
+    {% if stato == "chiuso" %}<p class="dim">Round chiuso: le modifiche qui cambiano la classifica (e quindi gli spareggi), ma non gli abbinamenti già generati.</p>{% endif %}
+    {% set torna = "round" %}
+    {% include "admin/_matches_table.html" %}
+  {% endif %}
+</section>
+{% endblock %}

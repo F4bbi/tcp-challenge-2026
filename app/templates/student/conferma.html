@@ -1,0 +1,22 @@
+{% extends "student/_layout.html" %}
+{% block title %}Conferma · {{ nome_torneo }}{% endblock %}
+{% block content %}
+<section class="screen">
+  <p class="term">SYN-ACK ricevuto</p>
+  <h1 class="screen-title">Sei {{ player.nome_completo }}?</h1>
+  <p class="dim mono">matricola {{ player.matricola }}</p>
+  <div class="stack">
+    {% if checkin %}
+    {# prima del round 1 la conferma dell'identità è anche il check-in #}
+    <form method="post" action="{{ base }}/presenza" class="stack" data-syn>
+      <input type="hidden" name="m" value="{{ player.matricola }}">
+      <button type="submit" class="btn btn-primary btn-block" data-remember="{{ player.matricola }}">Sì, confermo la presenza</button>
+    </form>
+    {% else %}
+    <a class="btn btn-primary btn-block" href="{{ base }}/partita?m={{ player.matricola|urlencode }}"
+       data-remember="{{ player.matricola }}">Sì, sono io</a>
+    {% endif %}
+    <a class="btn btn-ghost btn-block" href="{{ base }}/inserisci?nuovo=1" data-forget-click>No, cambia matricola</a>
+  </div>
+</section>
+{% endblock %}

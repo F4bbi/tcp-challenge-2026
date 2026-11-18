@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Tabellone · {{ nome_torneo }}{% endblock %}
+{% block body_class %}board-page{% endblock %}
+{% block body %}
+<div id="board" class="board" data-src="{{ base }}/tabellone/dati" data-vista="{{ vista_fissa }}">
+  <div id="board-data" style="display:contents">{% include "board/_dati.html" %}</div>
+  <div id="board-offline" class="alert alert-err" hidden>RST — connessione al server persa, riprovo…</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/board.js?v={{ v("board.js") }}" defer></script>{% endblock %}

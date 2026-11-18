@@ -1,0 +1,31 @@
+# Esempio di reverse proxy nginx. Facoltativo: l'installazione richiede root, quindi è da
+# chiedere all'amministratore del server. Sulla stessa macchina dell'app: TCP_HOST=127.0.0.1.
+# Variante A: l'app ha un host tutto suo (es. tcp.disi.unitn.it) — TCP_ROOT_PATH vuoto.
+
+server {
+    listen 80;
+    server_name tcp-challenge.example.unitn.it;
+
+    # Le pagine sono piccole; limitiamo comunque il corpo (import CSV compreso).
+    client_max_body_size 2m;
+
+    location / {
+        proxy_pass         http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+}
+
+# Variante B: sotto un sottopercorso di un server esistente (es. https://host/tcp/).
+# Impostare TCP_ROOT_PATH=/tcp; nginx toglie il prefisso prima di passare la richiesta.
+#
+#   location /tcp/ {
+#       proxy_pass         http://127.0.0.1:8000/;   # la "/" finale toglie il prefisso /tcp
+#       proxy_http_version 1.1;
+#       proxy_set_header   Host              $host;
+#       proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+#       proxy_set_header   X-Forwarded-Proto $scheme;
+#   }

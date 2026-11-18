@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body_class %}student{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a class="brand" href="{{ base }}/"><span class="prompt">tcp://</span>challenge-2026<span class="cursor" aria-hidden="true"></span></a>
+  {% block topright %}{% endblock %}
+</header>
+<main class="shell">
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/app.js?v={{ v("app.js") }}" defer></script>{% endblock %}

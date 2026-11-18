@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Accesso admin · {{ nome_torneo }}{% endblock %}
+{% block body_class %}admin{% endblock %}
+{% block body %}
+<main class="login-box">
+  <p class="term">ssh root@tcp-challenge</p>
+  <h1>Area organizzatori</h1>
+  {% if errore %}<div class="alert alert-err" role="alert">RST — {{ errore }}</div>{% endif %}
+  <form method="post" action="{{ base }}/admin/login" class="stack">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+    <button class="btn btn-primary btn-block" type="submit">Entra</button>
+  </form>
+</main>
+{% endblock %}

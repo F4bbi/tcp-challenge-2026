@@ -1,0 +1,19 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Conferma chiusura · {{ nome_torneo }}{% endblock %}
+{% block content %}
+<section class="panel" style="max-width:640px">
+  <h2>Chiudere il round {{ numero }}?</h2>
+  <div class="alert alert-warn">
+    Mancano <b>{{ mancanti }}</b> {{ "risultato" if mancanti == 1 else "risultati" }}. Chiudendo ora quei tavoli valgono <b>0–0</b>
+    (doppia sconfitta); potrai comunque correggerli in seguito dalla pagina del round.
+  </div>
+  <div class="actions">
+    <form method="post" action="{{ base }}/admin/round/chiudi" class="inline" data-syn>
+      <input type="hidden" name="numero" value="{{ numero }}">
+      <input type="hidden" name="conferma" value="1">
+      <button class="btn btn-warn" type="submit">Chiudi comunque{% if not ultimo %} e genera il round {{ numero + 1 }}{% endif %}</button>
+    </form>
+    <a class="btn btn-ghost" href="{{ base }}/admin">Torna indietro</a>
+  </div>
+</section>
+{% endblock %}

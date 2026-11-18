@@ -1,0 +1,44 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Tavolo {{ m.tavolo }} · Round {{ m.round }}{% endblock %}
+{% block content %}
+<section class="panel" style="max-width:820px">
+  <h2>Round {{ m.round }} · tavolo {{ m.tavolo }}
+    <a class="btn btn-sm btn-ghost" href="{{ base }}/admin/round/{{ m.round }}">← round {{ m.round }}</a></h2>
+  <p><b>A</b> {{ labels[m.a.id] }} <span class="mute">({{ m.a.nome_completo }}, {{ m.a.matricola }})</span> — server all'andata<br>
+     <b>B</b> {{ labels[m.b.id] }} <span class="mute">({{ m.b.nome_completo }}, {{ m.b.matricola }})</span> — server al ritorno</p>
+  <form method="post" action="{{ base }}/admin/sfida/{{ m.id }}" class="form-row">
+    <input type="hidden" name="torna" value="sfida">
+    {% for fase, val in [("andata", m.andata), ("ritorno", m.ritorno)] %}
+    <div>
+      <label for="{{ fase }}">{{ fase }}</label>
+      <select id="{{ fase }}" name="{{ fase }}">
+        {% if not val %}<option value="">—</option>{% endif %}
+        <option value="A" {{ 'selected' if val == 'A' }}>vince A · {{ labels[m.a.id] }}</option>
+        <option value="P" {{ 'selected' if val == 'P' }}>pareggio</option>
+        <option value="B" {{ 'selected' if val == 'B' }}>vince B · {{ labels[m.b.id] }}</option>
+      </select>
+    </div>
+    {% endfor %}
+    <div class="actions">
+      <button class="btn btn-primary" type="submit" name="azione" value="salva">Salva</button>
+      {% if m.has_result %}<button class="btn btn-danger" type="submit" name="azione" value="cancella" formnovalidate>Cancella risultato</button>{% endif %}
+    </div>
+  </form>
+  <p>Risultato attuale: {% if m.has_result %}<b class="num">{{ m.punteggio }}</b> <span class="mute">(da {{ m.inserito_da }}, {{ m.updated_at }})</span>{% else %}<span class="warn">nessuno</span>{% endif %}</p>
+
+  <h3 style="margin-top:24px">Storico invii</h3>
+  <div class="table-scroll">
+  <table class="dense">
+    <thead><tr><th>Quando (UTC)</th><th>Da</th><th>Andata</th><th>Ritorno</th><th>Origine</th></tr></thead>
+    <tbody>
+    {% for h in storico %}
+      <tr><td class="num">{{ h.ts }}</td><td>{{ h.inserito_da }}</td><td>{{ h.esito_andata }}</td><td>{{ h.esito_ritorno }}</td><td class="mute">{{ h.origine or "" }}</td></tr>
+    {% else %}
+      <tr><td colspan="5" class="mute">Nessun invio.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="mute" style="font-size:.8rem">Esiti: A = vince A, B = vince B, P = pareggio, "-" = risultato cancellato.</p>
+</section>
+{% endblock %}
