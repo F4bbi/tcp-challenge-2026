@@ -1,4 +1,4 @@
-# TCP Challenge 2026 — gestione del torneo svizzero
+# TCP Challenge 2026
 
 Web app per la TCP Challenge 2026 (Università di Trento): abbinamenti con formato svizzero,
 inserimento dei risultati da telefono, tabellone per il proiettore, area admin.
@@ -51,6 +51,32 @@ Ogni round, due studenti si siedono a un tavolo e fanno una **sfida**, composta 
 
 Sul tabellone, nella vista "Tavoli", a sinistra c'è chi fa il server all'andata.
 Ognuno fa sempre una gara da server e una da client per sfida.
+
+### Cosa si fa in una gara
+
+Ogni gara è un esercizio TCP giocato dal vivo, dura **circa 5 minuti** e si svolge su carta
+(o tablet). I due ruoli hanno obiettivi opposti:
+
+| | **Client = mittente** | **Server = destinatario** |
+|---|---|---|
+| Obiettivo | eseguire correttamente il protocollo | complicare il più possibile la trasmissione |
+| Cosa fa | parte da uno scenario estratto a caso tra quelli disponibili; invia i segmenti al destinatario secondo le regole di TCP; quando serve, esegue la procedura di timeout e ritrasmette | ha il controllo completo di cosa succede nella trasmissione: fa perdere segmenti o ACK, in qualsiasi misura; introduce ritardi di trasmissione; risponde con gli ACK |
+| Inoltre | segnala le operazioni errate dell'avversario | segnala le operazioni errate dell'avversario |
+
+Entrambi decidono a piacere il proprio **ritardo di elaborazione** di ciascun segmento.
+
+**Chi vince la gara.** Si contano gli errori di ciascun giocatore: vince chi ne fa **meno**; con
+lo stesso numero di errori è pareggio. È un errore:
+
+- un'esecuzione sbagliata del protocollo (numero di segmenti errato, ritrasmissione sbagliata,
+  ACK errati, …) **segnalata dall'avversario**;
+- la segnalazione di un errore che non c'è.
+
+Un errore corretto prima che l'avversario lo noti non conta, e non è un errore non accorgersi di
+uno sbaglio dell'avversario. Se l'avversario non si presenta, la vittoria è a tavolino.
+
+**Materiale ammesso:** slide, macchina a stati di TCP ed esercizi già svolti. Niente LLM né
+Internet. Nei casi dubbi si chiama un tutor (con moderazione).
 
 ### Punti (Pt)
 

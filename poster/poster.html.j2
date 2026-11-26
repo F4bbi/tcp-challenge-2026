@@ -16,7 +16,7 @@
   --mute: #6d7b74;
   --line: #d9dfdc;
   --red: #cf1f38;
-  --zoom: 1.14;
+  --zoom: 1.11;
   --shot-w: 82mm;
   --body: {{ font.body|safe }}, sans-serif;
   --head: {{ font.head|safe }}, sans-serif;
@@ -91,19 +91,39 @@ b, strong { font-weight: 700; }
 .repo img { width: 34mm; height: 34mm; flex: none; }
 .repo b { display: block; font-family: var(--mono); font-weight: 700; font-size: 22pt; }
 
-/* results */
+/* results: ogni affermazione con il suo grafico a barre, stessi colori del poster */
 .results-top { display: grid; grid-template-columns: auto 1fr; gap: 10mm; align-items: center; }
-.big { font-family: var(--mono); font-weight: 700; font-size: 140pt; line-height: .9; color: var(--red); }
+.big { font-family: var(--mono); font-weight: 700; font-size: 118pt; line-height: .9; color: var(--ink); }
 .big small { display: block; font-family: var(--body); font-size: 24pt; font-weight: 700; color: var(--ink-2); line-height: 1.2; margin-top: 3mm; }
-.chart { margin-top: 7mm; }
-.chart.narrow { width: 80%; margin-left: auto; margin-right: auto; }
-.chart img { display: block; width: 100%; }
-.chart p { margin-top: 2.5mm; font-size: 22pt; line-height: 1.32; color: var(--ink-2); }
+.answered { font-size: 29pt; }
+/* griglia 2 × 3: la percentuale sta nella riga della barra, centrata in verticale su di essa */
+.stat { display: grid; grid-template-columns: 46mm 1fr; column-gap: 6mm; margin-top: 15mm; }
+.stat p { grid-column: 2; font-size: 27pt; line-height: 1.25; margin-bottom: 3mm; }
+.pct { grid-column: 1; align-self: center; font-family: var(--mono); font-weight: 700; font-size: 60pt; line-height: .95; color: var(--ink); }
+.stat .bar, .stat .ends { grid-column: 2; }
+.stat .bar { align-self: center; }
+.bar { display: flex; height: 17mm; border-radius: 1.5mm; overflow: hidden; }
+.bar span { display: flex; align-items: center; justify-content: center; min-width: 0;
+  font-size: 17pt; font-weight: 700; color: var(--ink); }
+.bar span.dark { color: #fff; }
+.ends { display: flex; justify-content: space-between; margin-top: 1.5mm; font-size: 18pt; color: var(--mute); }
+.sub { margin-top: 16mm; }
+.sub h3 { font-size: 36pt; line-height: 1.15; }
+.sub .note { margin-top: 2mm; line-height: 1.38; }
+.rows { display: grid; grid-template-columns: max-content 1fr; column-gap: 6mm; row-gap: 7mm; align-items: center; margin-top: 7mm; }
+.rows .label { font-size: 21pt; line-height: 1.2; color: var(--ink-2); text-align: right; white-space: nowrap; }
+.rows .label small { display: block; font-size: 17pt; color: var(--mute); }
+.pair { display: grid; gap: 2mm; }
+.track { display: flex; align-items: center; gap: 3mm; font-size: 18pt; font-weight: 700; }
+.track i { display: block; height: 10mm; border-radius: 1mm; }
+.legend { display: flex; gap: 8mm; margin-top: 4mm; font-size: 17pt; color: var(--ink-2); justify-content: flex-end; }
+.legend span::before { content: ""; display: inline-block; width: 5mm; height: 5mm; border-radius: 1mm;
+  margin-right: 2mm; vertical-align: -0.6mm; background: var(--c); }
 
 /* implications */
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12mm; margin-top: 8mm; }
-.card { font-size: 24pt; line-height: 1.34; border-left: 2.5mm solid var(--red); padding-left: 5mm; }
-.card h3 { font-size: 28pt; line-height: 1.15; margin-bottom: 2.5mm; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9mm; margin-top: 13mm; }
+.card { line-height: 1.38; border-left: 2.5mm solid var(--red); padding-left: 5mm; }
+.card h3 { font-size: 33pt; line-height: 1.15; margin-bottom: 2.5mm; }
 
 /* footer */
 footer {
@@ -159,12 +179,42 @@ footer p + p { margin-top: 1mm; }
   <section>
     <h2><span class="num">05</span>{{ t.s5_title }}</h2>
     <div class="results-top">
-      <div class="big">69<small>{{ t.big_label|safe }}</small></div>
-      <ul>{% for li in t.s5_items %}<li>{{ li|safe }}</li>{% endfor %}</ul>
+      <div class="big">{{ r.participants }}<small>{{ t.big_label }}</small></div>
+      <p class="answered">{{ r.answered|safe }}</p>
     </div>
-    <div class="chart narrow"><img src="assets/output2.png" alt=""></div>
-    <div class="chart"><img src="assets/output.png" alt=""><p>{{ t.cap_survey|safe }}</p></div>
-    <div class="chart"><img src="assets/output3.png" alt=""><p>{{ t.cap_races|safe }}</p></div>
+    {% for s in r.scales %}
+    <div class="stat">
+      <p>{{ s.text }}</p>
+      <div class="pct">{{ s.pct }}%</div>
+      <div class="bar">{% for g in s.segments %}<span class="{{ 'dark' if g.dark }}" style="flex: {{ g.n }}; background: {{ g.color }}">{{ g.n }}</span>{% endfor %}</div>
+      <div class="ends"><span>{{ s.lo }}</span><span>{{ s.hi }}</span></div>
+    </div>
+    {% endfor %}
+    <div class="sub">
+      <h3>{{ t.study_title }}</h3>
+      <p class="note">{{ t.study_note }}</p>
+      <div class="rows">
+        {% for g in r.study %}
+        <div class="label">{{ g.label }}<small>n = {{ g.n }}</small></div>
+        <div class="pair">
+          <div class="track"><i style="width: {{ g.useful * 0.8 }}%; background: var(--red)"></i>{{ g.useful }}%</div>
+          <div class="track"><i style="width: {{ g.fair * 0.8 }}%; background: var(--ink-2)"></i>{{ g.fair }}%</div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="legend"><span style="--c: var(--red)">{{ t.study_series[0] }}</span><span style="--c: var(--ink-2)">{{ t.study_series[1] }}</span></div>
+    </div>
+    <div class="sub">
+      <h3>{{ t.races_title }}</h3>
+      <p class="note">{{ r.races_note }}</p>
+      <div class="rows">
+        {% for row in r.races %}
+        <div class="label">{{ row.label }}</div>
+        <div class="bar">{% for g in row.segments %}<span class="{{ 'dark' if g.dark }}" style="flex: {{ g.n }}; background: {{ g.color }}">{{ g.n }}%</span>{% endfor %}</div>
+        {% endfor %}
+      </div>
+      <div class="legend">{% for name, c in r.races_legend %}<span style="--c: {{ c }}">{{ name }}</span>{% endfor %}</div>
+    </div>
   </section>
 
 </div>

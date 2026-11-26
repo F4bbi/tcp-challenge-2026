@@ -10,3 +10,4 @@ backups/
 .env
 deploy/giocatori.csv
 torneo.env
+.DS_Store

@@ -80,7 +80,7 @@ TEXT = {
             "Sviluppata dai tutor con l’aiuto di assistenti di programmazione basati sull’IA e usata "
             "dal browser del telefono, senza app da installare; lo stile richiama le piattaforme dei "
             "tornei online di scacchi.",
-            "A ogni round lo studente vede sul telefono dove gioca, contro chi e con quale ruolo; a "
+            "A ogni round lo studente vede sul telefono in quale tavolo gioca, contro chi e con quale ruolo; a "
             "fine sfida uno dei due inserisce l’esito dal proprio punto di vista. La classifica si "
             "aggiorna in tempo reale sul tabellone proiettato in aula e alla fine il podio viene "
             "svelato a sorpresa.",
@@ -91,17 +91,20 @@ TEXT = {
         "repo_label": "Codice open source",
         "s5_title": "Risultati",
         "big_label": "partecipanti",
-        "s5_items": [
-            "<b>62</b> hanno risposto al questionario.",
-            "L’<b>89%</b> consiglierebbe la challenge.",
-            "Il <b>77%</b> la trova più utile degli esercizi tradizionali.",
-            "L’<b>81%</b> giudica gli abbinamenti molto o del tutto equi.",
-        ],
-        "cap_survey": "Risposte al questionario in base a quanto si era studiato il protocollo "
-                      "prima della challenge: il giudizio è positivo a ogni livello di preparazione.",
-        "cap_races": "Dati del torneo: anche il terzo più basso della classifica perde solo il 27% "
-                     "delle gare, e dal terzo round la maggioranza delle sfide finisce 1–1: il "
-                     "sistema svizzero produce sfide equilibrate.",
+        "answered": "<b>{n}</b> hanno risposto al questionario ({p}%).",
+        "recommend": ("consiglierebbe la challenge", "molto improbabile", "molto probabile"),
+        "useful": ("la trova più utile degli esercizi tradizionali", "meno utile", "molto più utile"),
+        "fair": ("giudica gli abbinamenti molto o del tutto equi", "poco equi", "del tutto equi"),
+        "study_title": "Giudizio positivo a ogni livello di preparazione",
+        "study_note": "Quanto avevano studiato il protocollo prima della challenge; "
+                      "quota che la trova più utile e che giudica equi gli abbinamenti.",
+        "study_groups": ("per niente o poco", "in parte", "abbastanza", "completamente"),
+        "study_series": ("più utile", "abbinamenti equi"),
+        "races_title": "Sfide equilibrate per tutti",
+        "races_note": "Esito delle gare per terzo della classifica finale: anche l’ultimo terzo "
+                      "perde solo il {loss}% delle gare.",
+        "races_rows": ("primo terzo", "terzo centrale", "ultimo terzo"),
+        "races_legend": ("vittorie", "pareggi", "sconfitte"),
         "s6_title": "Implicazioni per la didattica",
         "s6_items": [
             ("L’errore diventa materia di studio",
@@ -110,8 +113,8 @@ TEXT = {
              "Nessuno esce dopo una sconfitta, ogni sfida è alla propria portata e il bonus premia "
              "la partecipazione."),
             ("Tutor come progettisti",
-             "I tutor del corso ideano e conducono l’attività: un modello di apprendimento tra pari, "
-             "da studenti per studenti."),
+             "I tutor del corso ideano e conducono l’attività: apprendimento tra pari, da studenti "
+             "per studenti."),
             ("Trasferibile",
              "Adatto ad ogni argomento con procedure verificabili: bastano un portatile e i "
              "telefoni degli studenti."),
@@ -172,17 +175,21 @@ TEXT = {
         "repo_label": "Open-source code",
         "s5_title": "Results",
         "big_label": "participants",
-        "s5_items": [
-            "<b>62</b> answered the questionnaire.",
-            "<b>89%</b> would recommend the challenge.",
-            "<b>77%</b> found it more useful than traditional exercises.",
-            "<b>81%</b> rated the pairings very or completely fair.",
-        ],
-        "cap_survey": "Survey answers by how much students had studied the protocol before the "
-                      "challenge: ratings are positive at every level of preparation.",
-        "cap_races": "Tournament data: even the bottom third of the standings lost only 27% of its "
-                     "races, and from round 3 on most challenges ended 1–1: the Swiss system "
-                     "produces balanced matches.",
+        "answered": "<b>{n}</b> answered the questionnaire ({p}%).",
+        "recommend": ("would recommend the challenge", "very unlikely", "very likely"),
+        "useful": ("found it more useful than traditional exercises", "less useful",
+                   "much more useful"),
+        "fair": ("rated the pairings very or completely fair", "slightly fair", "completely fair"),
+        "study_title": "Positive at every level of preparation",
+        "study_note": "How much students had studied the protocol before the challenge; share "
+                      "finding it more useful and rating the pairings fair.",
+        "study_groups": ("not at all / a little", "partly", "mostly", "completely"),
+        "study_series": ("more useful", "fair pairings"),
+        "races_title": "Balanced matches for everyone",
+        "races_note": "Game outcomes by third of the final standings: even the bottom third "
+                      "lost only {loss}% of its games.",
+        "races_rows": ("top third", "middle third", "bottom third"),
+        "races_legend": ("wins", "draws", "losses"),
         "s6_title": "Implications for teaching",
         "s6_items": [
             ("Mistakes become learning material",
@@ -190,7 +197,7 @@ TEXT = {
              "checking."),
             ("Inclusion",
              "No one is out after a loss, every match is within reach and the bonus rewards "
-             "participation, not ranking."),
+             "participation."),
             ("Tutors as designers",
              "The course tutors design and run the activity: a peer-learning model, from students "
              "for students."),
@@ -202,10 +209,61 @@ TEXT = {
     },
 }
 
+# Dati del questionario (62 risposte su 69 partecipanti) e del torneo, presi dai grafici di analisi.
+PARTICIPANTS = 69
+RECOMMEND = [1, 1, 5, 16, 39]          # 1 molto improbabile … 5 molto probabile
+USEFUL = [0, 2, 2, 10, 22, 21, 5]      # 1 molto meno utile … 4 ugualmente utile … 7 molto più utile
+FAIR = [0, 1, 11, 28, 22]              # 1 … 2 appena equi, 3 abbastanza, 4 molto, 5 del tutto equi
+# Per livello di studio preliminare (1–2, 3, 4, 5): risposte, "più utile" (≥ 5), "equi" (≥ 4)
+BY_STUDY = [(6, 4, 5), (17, 12, 13), (29, 25, 23), (10, 7, 9)]
+# Esito delle gare per terzo della classifica finale (23 giocatori ciascuno): % vittorie, pareggi, sconfitte
+RACES = [(32, 52, 16), (20, 59, 20), (10, 63, 27)]
+
+# Scala grigio → rosso: i grigi sono i giudizi negativi o neutri, i rossi quelli positivi.
+GREY2, GREY1, NEUTRAL, RED1, RED2, RED3 = "#8f9b95", "#c3ccc7", "#e6ebe8", "#f2a6b1", "#e05a6e", "#cf1f38"
+DARK = {GREY2, RED2, RED3}
+RACE_COLORS = [RED3, NEUTRAL, GREY2]   # vittorie, pareggi, sconfitte
+
+
+def _segments(counts: list[int], colors: list[str]) -> list[dict]:
+    return [{"n": n, "color": c, "dark": c in DARK} for n, c in zip(counts, colors) if n]
+
+
+def results(t: dict) -> dict:
+    """Percentuali calcolate dai conteggi, così testo e grafici non possono divergere."""
+    answered = sum(RECOMMEND)
+    pct = lambda part, whole: round(100 * part / whole)
+    scales = [
+        (t["recommend"], RECOMMEND, [GREY2, GREY1, NEUTRAL, RED2, RED3], 3),
+        (t["useful"], USEFUL, [GREY2, GREY2, GREY1, NEUTRAL, RED1, RED2, RED3], 4),
+        (t["fair"], FAIR, [GREY2, GREY1, NEUTRAL, RED2, RED3], 3),
+    ]
+    return {
+        "participants": PARTICIPANTS,
+        "answered": t["answered"].format(n=answered, p=pct(answered, PARTICIPANTS)),
+        "scales": [
+            {"pct": pct(sum(counts[first:]), sum(counts)), "text": text, "lo": lo, "hi": hi,
+             "segments": _segments(counts, colors)}
+            for (text, lo, hi), counts, colors, first in scales
+        ],
+        "study": [
+            {"label": label, "n": n, "useful": pct(u, n), "fair": pct(f, n)}
+            for label, (n, u, f) in zip(t["study_groups"], BY_STUDY)
+        ],
+        "races": [
+            {"label": label, "segments": [{"n": v, "color": c, "dark": c in DARK}
+                                          for v, c in zip(row, RACE_COLORS)]}
+            for label, row in zip(t["races_rows"], RACES)
+        ],
+        "races_legend": list(zip(t["races_legend"], RACE_COLORS)),
+        "races_note": t["races_note"].format(loss=RACES[-1][2]),
+    }
+
 
 def render(template, lang: str) -> None:
     html = HERE / f"poster_{lang}.html"
-    html.write_text(template.render(lang=lang, t=TEXT[lang], font=FONT), encoding="utf-8")
+    html.write_text(template.render(lang=lang, t=TEXT[lang], r=results(TEXT[lang]), font=FONT),
+                    encoding="utf-8")
     pdf = HERE / f"poster_{lang}.pdf"
     subprocess.run(
         [CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
