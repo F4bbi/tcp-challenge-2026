@@ -46,15 +46,15 @@ TEXT = {
         "s1_body": [
             "Il corso di <b>Reti</b> dell’Università di Trento sperimenta da alcuni anni metodi di "
             "apprendimento attivo: il team-based learning ha portato a voti più alti all’esame, "
-            "meno bocciature e un’alta soddisfazione degli studenti <span class='cite'>[1]</span>.",
+            "meno bocciature e un’alta soddisfazione degli studenti<sup>2</sup>.",
             "Alcune parti del corso, però, si esercitano ancora in modo tradizionale. Il "
             "funzionamento del Transmission Control Protocol (TCP), con numeri di sequenza, "
             "riscontri (ACK), timeout e ritrasmissioni, si impara soprattutto svolgendo esercizi: "
             "di solito è un lavoro <b>individuale</b>, su carta, e il riscontro arriva solo dopo, "
             "quando le soluzioni vengono discusse.",
-            "Gli studenti arrivano con percorsi e livelli di preparazione diversi: un confronto tra "
-            "livelli troppo distanti rende l’esercizio troppo difficile per alcuni e poco "
-            "stimolante per altri.",
+            "Alle esercitazioni, poi, c’è chi ha già studiato l’argomento e chi lo affronta quasi "
+            "per la prima volta: un confronto tra livelli troppo distanti rende l’esercizio troppo "
+            "difficile per alcuni e poco stimolante per altri.",
             "L’obiettivo è far esercitare tutta la classe su TCP in un’unica sessione, con "
             "<b>feedback immediato tra pari</b>, sfide equilibrate e nessuno escluso. Si vuole anche "
             "favorire l’interazione tra compagni di corso e rendere l’esercitazione piacevole: ogni "
@@ -96,29 +96,35 @@ TEXT = {
         "useful": ("la trova più utile degli esercizi tradizionali", "meno utile", "molto più utile"),
         "fair": ("giudica gli abbinamenti molto o del tutto equi", "poco equi", "del tutto equi"),
         "study_title": "Giudizio positivo a ogni livello di preparazione",
-        "study_note": "Quanto avevano studiato il protocollo prima della challenge; "
-                      "quota che la trova più utile e che giudica equi gli abbinamenti.",
+        "study_note": "Studenti divisi per quanto avevano già studiato TCP: in ogni gruppo, quota "
+                      "che la trova più utile e che giudica equi gli abbinamenti.",
         "study_groups": ("per niente o poco", "in parte", "abbastanza", "completamente"),
         "study_series": ("più utile", "abbinamenti equi"),
         "races_title": "Sfide equilibrate per tutti",
-        "races_note": "Esito delle gare per terzo della classifica finale: anche l’ultimo terzo "
-                      "perde solo il {loss}% delle gare.",
+        "races_note": "Esito delle gare per terzo della classifica finale.",
         "races_rows": ("primo terzo", "terzo centrale", "ultimo terzo"),
         "races_legend": ("vittorie", "pareggi", "sconfitte"),
         "s6_title": "Implicazioni per la didattica",
         "s6_items": [
             ("L’errore diventa materia di studio",
              "Trovare e segnalare gli errori fa parte del gioco: si impara sia eseguendo sia controllando."),
+            ("Equità",
+             "Davanti a un pari livello si corregge, si chiede e si ragiona insieme con meno "
+             "soggezione."),
             ("Inclusione",
-             "Nessuno esce dopo una sconfitta, ogni sfida è alla propria portata e il bonus premia "
-             "la partecipazione."),
-            ("Tutor come progettisti",
-             "I tutor del corso ideano e conducono l’attività: apprendimento tra pari, da studenti "
-             "per studenti."),
+             "Nessuno esce dopo una sconfitta e ogni sfida è l’occasione per conoscere un "
+             "compagno nuovo."),
             ("Trasferibile",
              "Adatto ad ogni argomento con procedure verificabili: bastano un portatile e i "
              "telefoni degli studenti."),
         ],
+        "limits_title": "Limiti",
+        "limits": "Le risposte sono autovalutazioni e l’apprendimento non è stato misurato. Molte "
+                  "gare finiscono in pareggio, soprattutto nell’ultimo terzo e nei turni avanzati: "
+                  "segno di equilibrio, ma forse anche di errori non segnalati. Gli errori non notati "
+                  "possono restare senza correzione, nonostante i tutor girassero tra i tavoli e la revisione "
+                  "finale degli errori più comuni.",
+        "equal_contribution": "Contributo paritario.",
         "footer_note": "Schermate da un torneo dimostrativo con nomi fittizi.",
     },
     "en": {
@@ -131,15 +137,15 @@ TEXT = {
         "s1_body": [
             "The <b>Computer Networks</b> course at the University of Trento has been experimenting "
             "with active learning for some years: team-based learning led to higher exam scores, "
-            "fewer failures and high student satisfaction <span class='cite'>[1]</span>.",
+            "fewer failures and high student satisfaction<sup>2</sup>.",
             "However, some parts of the course are still practised in a traditional way. Students "
             "learn how the Transmission Control Protocol (TCP) handles sequence numbers, "
             "acknowledgements, timeouts and retransmissions mostly by solving exercises: usually "
             "<b>individual</b> work on paper, with feedback only later, when the solutions are "
             "discussed.",
-            "Students come with different backgrounds and levels of preparation: matching very "
-            "different levels makes the exercise too hard for some and not challenging enough for "
-            "others.",
+            "Moreover, some students come to the practice sessions having already studied the "
+            "topic, while others have barely started: matching very different levels makes the "
+            "exercise too hard for some and not challenging enough for others.",
             "The goal is to have the whole class practise TCP in a single session, with "
             "<b>immediate peer feedback</b>, balanced matches and no one left out. A further aim is "
             "to encourage interaction among classmates and make practice enjoyable: every match is "
@@ -181,13 +187,12 @@ TEXT = {
                    "much more useful"),
         "fair": ("rated the pairings very or completely fair", "slightly fair", "completely fair"),
         "study_title": "Positive at every level of preparation",
-        "study_note": "How much students had studied the protocol before the challenge; share "
-                      "finding it more useful and rating the pairings fair.",
+        "study_note": "Students grouped by how much they had studied TCP before the challenge: "
+                      "share in each group finding it more useful and rating the pairings fair.",
         "study_groups": ("not at all / a little", "partly", "mostly", "completely"),
         "study_series": ("more useful", "fair pairings"),
         "races_title": "Balanced matches for everyone",
-        "races_note": "Game outcomes by third of the final standings: even the bottom third "
-                      "lost only {loss}% of its games.",
+        "races_note": "Game outcomes by third of the final standings.",
         "races_rows": ("top third", "middle third", "bottom third"),
         "races_legend": ("wins", "draws", "losses"),
         "s6_title": "Implications for teaching",
@@ -195,16 +200,23 @@ TEXT = {
             ("Mistakes become learning material",
              "Finding and flagging mistakes is part of the game: students learn by executing and by "
              "checking."),
+            ("Fairness",
+             "With a peer of similar level it is less intimidating to correct, ask and work out "
+             "the solution together."),
             ("Inclusion",
-             "No one is out after a loss, every match is within reach and the bonus rewards "
-             "participation."),
-            ("Tutors as designers",
-             "The course tutors design and run the activity: a peer-learning model, from students "
-             "for students."),
+             "No one is out after a loss, and every match is a chance to get to know a new "
+             "classmate."),
             ("Transferable",
              "Suits any topic with step-by-step verifiable procedures. All it takes is a laptop and "
              "the students’ phones."),
         ],
+        "limits_title": "Limitations",
+        "limits": "Survey data are self-reported and learning gains were not measured. Many games "
+                  "end in a draw, especially in the bottom third and in later rounds: a sign of "
+                  "balance, but possibly also of unflagged mistakes. Unnoticed mistakes may go "
+                  "uncorrected, despite tutors circulating among the tables and a closing review of "
+                  "common errors.",
+        "equal_contribution": "Equal contribution.",
         "footer_note": "Screenshots from a demo tournament with fictitious names.",
     },
 }
@@ -256,7 +268,7 @@ def results(t: dict) -> dict:
             for label, row in zip(t["races_rows"], RACES)
         ],
         "races_legend": list(zip(t["races_legend"], RACE_COLORS)),
-        "races_note": t["races_note"].format(loss=RACES[-1][2]),
+        "races_note": t["races_note"],
     }
 
 

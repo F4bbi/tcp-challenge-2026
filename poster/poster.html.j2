@@ -56,6 +56,7 @@ h1 {
   font-size: 104pt; line-height: 1.04;
 }
 .authors { grid-column: 1 / -1; margin-top: 11mm; font-size: 33pt; }
+sup { font-size: 60%; line-height: 0; }
 .affil { grid-column: 1 / -1; margin-top: 2mm; font-size: 23pt; line-height: 1.4; color: var(--ink-2); }
 
 /* ---------------------------------------------------------------- body */
@@ -67,6 +68,7 @@ main {
 }
 .col { display: flex; flex-direction: column; gap: 11mm; }
 .wide { margin-top: 11mm; }
+html[lang="it"] .wide { margin-top: 8mm; }
 h2 {
   display: flex; align-items: baseline; gap: 5mm;
   font-size: 46pt; line-height: 1.1;
@@ -79,10 +81,10 @@ li { position: relative; padding-left: 9mm; }
 li + li { margin-top: 2.6mm; }
 li::before { content: ""; position: absolute; left: 0; top: .52em; width: 3.6mm; height: 3.6mm; background: var(--red); border-radius: 50%; }
 b, strong { font-weight: 700; }
-.cite { color: var(--mute); }
 
 /* platform: tabellone e due telefoni affiancati, stessa larghezza (proporzioni quasi uguali) */
 .shots { display: grid; grid-template-columns: repeat(3, var(--shot-w)); justify-content: center; gap: 8mm; align-items: start; margin-top: 6mm; }
+html[lang="it"] .shots { margin-top: 10mm; }
 .screen { border: 1.2mm solid var(--line); border-radius: 3mm; overflow: hidden; background: #fff; }
 .screen img { display: block; width: 100%; aspect-ratio: 1170 / 1710; object-fit: contain; object-position: top; }
 .phone .screen { border-radius: 5mm; }
@@ -93,35 +95,35 @@ b, strong { font-weight: 700; }
 
 /* results: ogni affermazione con il suo grafico a barre, stessi colori del poster */
 .results-top { display: grid; grid-template-columns: auto 1fr; gap: 10mm; align-items: center; }
-.big { font-family: var(--mono); font-weight: 700; font-size: 118pt; line-height: .9; color: var(--ink); }
+.big { font-family: var(--mono); font-weight: 700; font-size: 72pt; line-height: .9; color: var(--ink); }
 .big small { display: block; font-family: var(--body); font-size: 24pt; font-weight: 700; color: var(--ink-2); line-height: 1.2; margin-top: 3mm; }
 .answered { font-size: 29pt; }
 /* griglia 2 × 3: la percentuale sta nella riga della barra, centrata in verticale su di essa */
-.stat { display: grid; grid-template-columns: 46mm 1fr; column-gap: 6mm; margin-top: 15mm; }
+.stat { display: grid; grid-template-columns: 46mm 1fr; column-gap: 6mm; margin-top: 8mm; }
 .stat p { grid-column: 2; font-size: 27pt; line-height: 1.25; margin-bottom: 3mm; }
 .pct { grid-column: 1; align-self: center; font-family: var(--mono); font-weight: 700; font-size: 60pt; line-height: .95; color: var(--ink); }
 .stat .bar, .stat .ends { grid-column: 2; }
 .stat .bar { align-self: center; }
-.bar { display: flex; height: 17mm; border-radius: 1.5mm; overflow: hidden; }
+.bar { display: flex; height: 15mm; border-radius: 1.5mm; overflow: hidden; }
 .bar span { display: flex; align-items: center; justify-content: center; min-width: 0;
   font-size: 17pt; font-weight: 700; color: var(--ink); }
 .bar span.dark { color: #fff; }
 .ends { display: flex; justify-content: space-between; margin-top: 1.5mm; font-size: 18pt; color: var(--mute); }
-.sub { margin-top: 16mm; }
+.sub { margin-top: 8mm; }
 .sub h3 { font-size: 36pt; line-height: 1.15; }
 .sub .note { margin-top: 2mm; line-height: 1.38; }
-.rows { display: grid; grid-template-columns: max-content 1fr; column-gap: 6mm; row-gap: 7mm; align-items: center; margin-top: 7mm; }
+.rows { display: grid; grid-template-columns: max-content 1fr; column-gap: 6mm; row-gap: 4mm; align-items: center; margin-top: 6mm; }
 .rows .label { font-size: 21pt; line-height: 1.2; color: var(--ink-2); text-align: right; white-space: nowrap; }
 .rows .label small { display: block; font-size: 17pt; color: var(--mute); }
 .pair { display: grid; gap: 2mm; }
 .track { display: flex; align-items: center; gap: 3mm; font-size: 18pt; font-weight: 700; }
-.track i { display: block; height: 10mm; border-radius: 1mm; }
+.track i { display: block; height: 9mm; border-radius: 1mm; }
 .legend { display: flex; gap: 8mm; margin-top: 4mm; font-size: 17pt; color: var(--ink-2); justify-content: flex-end; }
 .legend span::before { content: ""; display: inline-block; width: 5mm; height: 5mm; border-radius: 1mm;
   margin-right: 2mm; vertical-align: -0.6mm; background: var(--c); }
 
 /* implications */
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9mm; margin-top: 13mm; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9mm; margin-top: 10mm; }
 .card { line-height: 1.38; border-left: 2.5mm solid var(--red); padding-left: 5mm; }
 .card h3 { font-size: 33pt; line-height: 1.15; margin-bottom: 2.5mm; }
 
@@ -141,7 +143,7 @@ footer p + p { margin-top: 1mm; }
   <img class="logo" src="assets/unitn_logo.svg" alt="Università di Trento">
   <div class="event"><b>{{ t.event_name }}</b>{{ t.event_where }}</div>
   <h1>{{ t.title }}</h1>
-  <div class="authors">Fabio Missagia, Ludovico Cappellato</div>
+  <div class="authors">Fabio Missagia<sup>1</sup>, Ludovico Cappellato<sup>1</sup></div>
   <div class="affil">{{ t.affil }}<br>{{ t.dept }}</div>
 </header>
 
@@ -162,9 +164,9 @@ footer p + p { margin-top: 1mm; }
     <h2><span class="num">03</span>{{ t.s4_title }}</h2>
     {% for p in t.s4_body %}<p>{{ p|safe }}</p>{% endfor %}
     <div class="shots">
-      <div class="board"><div class="screen"><img src="assets/board_classifica.png" alt=""></div><div class="cap">{{ t.cap_board }}*</div></div>
-      <div class="phone"><div class="screen"><img src="assets/phone_partita.png" alt=""></div><div class="cap">{{ t.cap_phone1 }}*</div></div>
-      <div class="phone"><div class="screen"><img src="assets/phone_esito.png" alt=""></div><div class="cap">{{ t.cap_phone2 }}*</div></div>
+      <div class="board"><div class="screen"><img src="assets/board_classifica.png" alt=""></div><div class="cap">{{ t.cap_board }}<sup>3</sup></div></div>
+      <div class="phone"><div class="screen"><img src="assets/phone_partita.png" alt=""></div><div class="cap">{{ t.cap_phone1 }}<sup>3</sup></div></div>
+      <div class="phone"><div class="screen"><img src="assets/phone_esito.png" alt=""></div><div class="cap">{{ t.cap_phone2 }}<sup>3</sup></div></div>
     </div>
   </section>
 
@@ -217,11 +219,16 @@ footer p + p { margin-top: 1mm; }
     </div>
   </section>
 
+  <section>
+    <h2><span class="num">06</span>{{ t.limits_title }}</h2>
+    <p>{{ t.limits }}</p>
+  </section>
+
 </div>
 </main>
 
 <section class="wide">
-  <h2><span class="num">06</span>{{ t.s6_title }}</h2>
+  <h2><span class="num">07</span>{{ t.s6_title }}</h2>
   <div class="cards">
     {% for head, body in t.s6_items %}<div class="card"><h3>{{ head }}</h3><p>{{ body }}</p></div>{% endfor %}
   </div>
@@ -229,8 +236,9 @@ footer p + p { margin-top: 1mm; }
 
 <footer>
   <div>
-    <p>[1] P. Casari et al., “Experimenting Team-Based Learning in a Large Computer Networks Class,” <i>IEEE Transactions on Education</i>, 2025.</p>
-    <p>* {{ t.footer_note }}</p>
+    <p><sup>1</sup> {{ t.equal_contribution }}</p>
+    <p><sup>2</sup> P. Casari et al., “Experimenting Team-Based Learning in a Large Computer Networks Class,” <i>IEEE Transactions on Education</i>, 2025.</p>
+    <p><sup>3</sup> {{ t.footer_note }}</p>
   </div>
   <div class="repo">
     <img src="assets/qr_github.svg" alt="">
