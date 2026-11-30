@@ -44,35 +44,35 @@ TEXT = {
         "dept": "Dipartimento di Ingegneria e Scienza dell’Informazione (DISI), Università di Trento",
         "s1_title": "Contesto",
         "s1_body": [
-            "Il corso di <b>Reti</b> dell’Università di Trento sperimenta da alcuni anni metodi di "
+            "Il corso di Reti dell’Università di Trento sperimenta da alcuni anni metodi di "
             "apprendimento attivo: il team-based learning ha portato a voti più alti all’esame, "
             "meno bocciature e un’alta soddisfazione degli studenti<sup>2</sup>.",
             "Alcune parti del corso, però, si esercitano ancora in modo tradizionale. Il "
             "funzionamento del Transmission Control Protocol (TCP), con numeri di sequenza, "
             "riscontri (ACK), timeout e ritrasmissioni, si impara soprattutto svolgendo esercizi: "
-            "di solito è un lavoro <b>individuale</b>, su carta, e il riscontro arriva solo dopo, "
+            "di solito è un lavoro individuale, su carta, e il riscontro arriva solo dopo, "
             "quando le soluzioni vengono discusse.",
             "Alle esercitazioni, poi, c’è chi ha già studiato l’argomento e chi lo affronta quasi "
             "per la prima volta: un confronto tra livelli troppo distanti rende l’esercizio troppo "
             "difficile per alcuni e poco stimolante per altri.",
             "L’obiettivo è far esercitare tutta la classe su TCP in un’unica sessione, con "
-            "<b>feedback immediato tra pari</b>, sfide equilibrate e nessuno escluso. Si vuole anche "
+            "feedback immediato tra pari, sfide equilibrate e nessuno escluso. Si vuole anche "
             "favorire l’interazione tra compagni di corso e rendere l’esercitazione piacevole: ogni "
-            "sfida si gioca faccia a faccia, quindi gli studenti devono <b>confrontarsi</b>.",
+            "sfida si gioca faccia a faccia, quindi gli studenti devono confrontarsi.",
         ],
         "s2_title": "La sfida",
         "s2_body": [
-            "Gli studenti si sfidano <b>uno contro uno</b> su esercizi di TCP. Ogni incontro ha due "
-            "gare di circa 5 minuti, con i ruoli invertiti: il <b>mittente</b> deve applicare "
-            "correttamente il protocollo, il <b>destinatario</b> cerca di metterlo in difficoltà, "
+            "Gli studenti si sfidano uno contro uno su esercizi di TCP. Ogni incontro ha due "
+            "gare di circa 5 minuti, con i ruoli invertiti: il mittente deve applicare "
+            "correttamente il protocollo, il destinatario cerca di metterlo in difficoltà, "
             "per esempio perdendo dei pacchetti.",
             "Ognuno segnala gli errori dell’altro: vince la gara chi ne commette meno "
             "(1 punto, ½ al pareggio).",
         ],
         "s3_title": "Il sistema svizzero",
         "s3_items": [
-            "<b>Nessuno viene eliminato</b>: tutti giocano tutti i round.",
-            "Dopo il primo round, sorteggiato, ognuno affronta chi ha <b>un punteggio simile</b>, "
+            "Nessuno viene eliminato: tutti giocano tutti i round.",
+            "Dopo il primo round, sorteggiato, ognuno affronta chi ha un punteggio simile, "
             "mai due volte la stessa persona: le sfide restano equilibrate per tutti.",
         ],
         "s4_title": "Una piattaforma web per il torneo",
@@ -91,7 +91,7 @@ TEXT = {
         "repo_label": "Codice open source",
         "s5_title": "Risultati",
         "big_label": "partecipanti",
-        "answered": "<b>{n}</b> hanno risposto al questionario ({p}%).",
+        "answered": "{n} hanno risposto al questionario ({p}%).",
         "recommend": ("consiglierebbe la challenge", "molto improbabile", "molto probabile"),
         "useful": ("la trova più utile degli esercizi tradizionali", "meno utile", "molto più utile"),
         "fair": ("giudica gli abbinamenti molto o del tutto equi", "poco equi", "del tutto equi"),
@@ -135,35 +135,35 @@ TEXT = {
         "dept": "Department of Information Engineering and Computer Science (DISI), University of Trento",
         "s1_title": "Context",
         "s1_body": [
-            "The <b>Computer Networks</b> course at the University of Trento has been experimenting "
+            "The Computer Networks course at the University of Trento has been experimenting "
             "with active learning for some years: team-based learning led to higher exam scores, "
             "fewer failures and high student satisfaction<sup>2</sup>.",
             "However, some parts of the course are still practised in a traditional way. Students "
             "learn how the Transmission Control Protocol (TCP) handles sequence numbers, "
             "acknowledgements, timeouts and retransmissions mostly by solving exercises: usually "
-            "<b>individual</b> work on paper, with feedback only later, when the solutions are "
+            "individual work on paper, with feedback only later, when the solutions are "
             "discussed.",
             "Moreover, some students come to the practice sessions having already studied the "
             "topic, while others have barely started: matching very different levels makes the "
             "exercise too hard for some and not challenging enough for others.",
             "The goal is to have the whole class practise TCP in a single session, with "
-            "<b>immediate peer feedback</b>, balanced matches and no one left out. A further aim is "
+            "immediate peer feedback, balanced matches and no one left out. A further aim is "
             "to encourage interaction among classmates and make practice enjoyable: every match is "
-            "played face to face, so students have to <b>talk to each other</b>.",
+            "played face to face, so students have to talk to each other.",
         ],
         "s2_title": "The challenge",
         "s2_body": [
-            "Students compete <b>one-on-one</b> on TCP exercises. Each match has two games of about "
-            "5 minutes, with roles swapped: the <b>sender</b> must apply the protocol correctly, "
-            "while the <b>receiver</b> tries to make things difficult, for example by losing "
+            "Students compete one-on-one on TCP exercises. Each match has two games of about "
+            "5 minutes, with roles swapped: the sender must apply the protocol correctly, "
+            "while the receiver tries to make things difficult, for example by losing "
             "packets.",
             "Each player flags the other’s mistakes: whoever makes fewer wins the game "
             "(1 point, ½ for a draw).",
         ],
         "s3_title": "The Swiss system",
         "s3_items": [
-            "<b>No one is eliminated</b>: everyone plays every round.",
-            "After a random first round, everyone meets a player with a <b>similar score</b>, never "
+            "No one is eliminated: everyone plays every round.",
+            "After a random first round, everyone meets a player with a similar score, never "
             "the same person twice, so matches stay balanced for everyone.",
         ],
         "s4_title": "A web platform for the tournament",
@@ -181,7 +181,7 @@ TEXT = {
         "repo_label": "Open-source code",
         "s5_title": "Results",
         "big_label": "participants",
-        "answered": "<b>{n}</b> answered the questionnaire ({p}%).",
+        "answered": "{n} answered the questionnaire ({p}%).",
         "recommend": ("would recommend the challenge", "very unlikely", "very likely"),
         "useful": ("found it more useful than traditional exercises", "less useful",
                    "much more useful"),
